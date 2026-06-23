@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oh! Queserá - Catálogo</title>
+    <style>
+        :root {
+            --fondo: #000000;
+            --fondo-card: #121212;
+            --dorado: #d4b06a;
+            --blanco: #ffffff;
+            --whatsapp: #25D366;
+        }
+
+        body { background: var(--fondo); color: var(--blanco); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; margin: 0; padding-bottom: 150px; }
+        
+        header { text-align: center; padding: 40px 20px; border-bottom: 1px solid #333; }
+        h1 { color: var(--dorado); margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+
+        section { max-width: 1000px; margin: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+        h2 { grid-column: 1 / -1; color: var(--dorado); margin-top: 30px; font-size: 16px; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 10px; }
+
+        label { display: block; cursor: pointer; }
+        .producto-card { background: var(--fondo-card); padding: 15px; border: 1px solid #222; border-radius: 4px; transition: 0.3s; }
+        .producto-card:hover { border-color: #444; }
+        
+        /* Estilo checkbox oculto y selección */
+        input[type="checkbox"] { display: none; }
+        input[type="checkbox"]:checked + .producto-card { border-color: var(--dorado); }
+        
+        .nombre-producto { font-size: 14px; font-weight: bold; margin-bottom: 5px; }
+        .precio-producto { font-size: 13px; color: #888; }
+
+        .cantidad-input { width: 100%; background: #000; color: var(--dorado); border: 1px solid var(--dorado); padding: 8px; margin-top: 10px; text-align: center; display: none; }
+        input[type="checkbox"]:checked ~ .cantidad-input { display: block; }
+
+        .barra-total { position: fixed; bottom: 0; width: 100%; background: #000; border-top: 1px solid var(--dorado); padding: 20px 0; text-align: center; z-index: 1000; }
+        #precio-total { font-size: 24px; color: var(--dorado); font-weight: bold; margin-bottom: 15px; }
+        .btn-pedido { background: var(--whatsapp); color: white; border: none; padding: 15px 40px; font-weight: bold; cursor: pointer; text-transform: uppercase; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<header><h1>Oh! Queserá</h1></header>
+
+<section id="contenedor-productos">
+    <script>
+        const secciones = [
+            { titulo: "Yogurt litro (sabores)", items: [
+                ["Yogurt litro mora", "Mora", 15000], ["Yogurt litro fresa", "Fresa", 15000], ["Yogurt litro frutos rojos", "Frutos rojos", 15000],
+                ["Yogurt litro frutos amarillos", "Frutos amarillos", 15000], ["Yogurt litro maracupiña", "Maracupiña", 15000], ["Yogurt litro maracumango", "Maracumango", 15000],
+                ["Yogurt litro piña durazno", "Piña durazno", 15000], ["Yogurt litro arequipe", "Arequipe", 15000], ["Yogurt litro ron con pasas", "Ron con pasas", 15000],
+                ["Yogurt litro guanábana", "Guanábana", 15000], ["Yogurt litro mango", "Mango", 15000]
+            ]},
+            { titulo: "Yogurt personal 250ml (sabores)", items: [
+                ["Yogurt personal mora", "Mora", 4500], ["Yogurt personal fresa", "Fresa", 4500], ["Yogurt personal frutos rojos", "Frutos rojos", 4500],
+                ["Yogurt personal frutos amarillos", "Frutos amarillos", 4500], ["Yogurt personal maracupiña", "Maracupiña", 4500], ["Yogurt personal maracumango", "Maracumango", 4500],
+                ["Yogurt personal piña durazno", "Piña durazno", 4500], ["Yogurt personal arequipe", "Arequipe", 4500], ["Yogurt personal ron con pasas", "Ron con pasas", 4500],
+                ["Yogurt personal guanábana", "Guanábana", 4500], ["Yogurt personal mango", "Mango", 4500]
+            ]},
+            { titulo: "Lácteos, Arepas y Postres", items: [
+                ["Kumis", "Kumis", 15000], ["Yogurt griego lb", "Yogurt griego lb.", 18000], ["Arepas de cuajada", "Arepas de cuajada x5", 11000], ["Postres", "Postres", 7000]
+            ]},
+            { titulo: "Arequipes", items: [
+                ["Tradicional 150g", "Tradicional 150g", 6000], ["Tradicional 320gr", "Tradicional 320gr", 12000], ["Tradicional breva 160gr", "Tradicional breva 160gr", 6500]
+            ]},
+            { titulo: "Quesos", items: [
+                ["Doble crema 420gr", "Doble crema 420gr.", 13500], ["Doble crema 750gr", "Doble crema 750gr.", 24000], ["Doble crema 220gr", "Doble crema 220gr.", 9000],
+                ["Malla x 5", "Malla x 5", 8500], ["Queso + bocadillo", "Queso + Bocadillo", 3500], ["Quesadillo tradicional 100g", "Quesadillo tradicional 100g", 4000],
+                ["Siete cueros 125g ", "Siete cueros 125g", 8000], ["Quesadillo momposino", "Quesadillo momposino", 6000],["Quesadillo de Mozzarella 120g", "Quesadillo de Mozzarella 120g", 4500], ["Queso pera 420gr", "Queso pera 420gr.", 16500],["Queso Mozzarella 420gr", "Queso Mozzarella 420gr.", 16500],
+                ["Queso pera 220gr", "Queso pera 220gr.", 8500], ["Pera + bocadillo 220gr", "Pera + Bocadillo 220gr.", 9500], ["Peralillo 85gr", "Peralillo 85gr.", 4500],
+                ["Queso paipa 500g", "Queso paipa 500g.", 17000], ["Queso Campesino 500gr", "Queso Campesino 500gr.", 14500], ["Cuajada lb", "Cuajada lb.", 10500],
+                ["Bandeja bolitas de queso x 6", "Bolitas de queso x 6", 9500], ["Bandeja bolitas de queso x 4", "Bolitas de queso x 4", 6500], ["Queso Colby Jack 500gr", "Colby Jack 500gr.", 24500], ["Queso Tilsiter 500gr", "Tilsiter 500gr.", 24500],
+                ["Queso hilado 420gr", "Queso hilado 420gr.", 14500], ["Queso + arándanos", "Queso + Arándanos", 17000], ["Queso holandés 420gr", "Queso Holandés 420gr.", 27000],
+                ["Queso holandés 250gr", "Queso Holandés 250gr.", 21500], ["Queso pepper jack 400gr", "Queso pepper jack 400gr", 30000], ["Queso parmesano 220gr", "Queso parmesano 220gr.", 14000],
+                ["Queso cottage lb", "Queso cottage lb.", 25000], ["Queso tajado cheddar 300gr", "Cheddar 300gr", 14000], ["Queso tajado doble crema 350gr", "Doble crema 350gr", 14000],
+                ["Quesillo de hoja lb", "Quesillo de hoja lb", 15000], ["Quesillo de hoja 250gr", "Quesillo de hoja 250gr", 8000]
+            ]},
+            { titulo: "Tortas", items: [
+                ["Torta vainilla p.", "Torta vainilla p.", 12000], ["Torta vainilla m.", "Torta vainilla m.", 14000], ["Torta vainilla g.", "Torta vainilla g.", 18000],
+                ["Torta vino p.", "Torta vino p.", 14000], ["Torta vino m.", "Torta vino m.", 16000], ["Torta vino g.", "Torta vino g.", 20000],
+                ["Torta Brownie p.", "Torta Brownie p.", 14000], ["Torta Brownie m.", "Torta Brownie m.", 16000], ["Torta Brownie g.", "Torta Brownie g.", 20000],
+                ["Torta vino rectangular", "Torta vino rectangular", 22000], ["Torta navideña", "Torta navideña", 25000], ["Mantecada rectangular", "Mantecada rectangular", 24000],
+                ["Torta brownie medio lata sin dec.", "Brownie 1/2 lata", 45000], ["Torta brownie medio lata decorada", "Brownie 1/2 lata dec.", 50000], ["Torta brownie 3 leches redonda", "3 leches redonda", 40000]
+            ]},
+            { titulo: "Cárnicos", items: [
+                ["Longaniza lb", "Longaniza lb.", 15000], ["Chorizos u 120g", "Chorizos u 120g", 4000], ["Chorizos mixtos 120g", "Chorizos mixtos 120g", 4500]
+            ]}
+        ];
+
+        secciones.forEach(s => {
+            document.write(`<h2>${s.titulo}</h2>`);
+            s.items.forEach(i => {
+                document.write(`
+                    <label>
+                        <input type="checkbox" class="producto" data-nombre="${i[1]}" data-precio="${i[2]}">
+                        <div class="producto-card">
+                            <div class="nombre-producto">${i[1]}</div>
+                            <div class="precio-producto">$${i[2].toLocaleString('es-CO')}</div>
+                        </div>
+                        <input type="number" class="cantidad-input" value="1" min="1">
+                    </label>
+                `);
+            });
+        });
+    </script>
+</section>
+
+<div class="barra-total">
+    <div id="precio-total">Total: $0</div>
+    <button class="btn-pedido" onclick="generarPedido()">Confirmar Pedido 🛒</button>
+</div>
+
+<script>
+    function recalcular() {
+        let total = 0;
+        document.querySelectorAll('.producto:checked').forEach(cb => {
+            const cant = cb.parentElement.querySelector('.cantidad-input').value;
+            total += (parseInt(cb.dataset.precio) * parseInt(cant));
+        });
+        document.getElementById('precio-total').innerText = 'Total: $' + total.toLocaleString('es-CO');
+    }
+    
+    document.addEventListener('change', (e) => { if(e.target.classList.contains('producto')) recalcular(); });
+    document.addEventListener('input', (e) => { if(e.target.classList.contains('cantidad-input')) recalcular(); });
+
+    function generarPedido() {
+        const seleccionados = document.querySelectorAll('.producto:checked');
+        if (seleccionados.length === 0) return alert("Selecciona al menos un producto.");
+        
+        let msg = "Hola! Quisiera realizar el siguiente pedido en Oh! Queserá:%0A%0A";
+        let totalFinal = 0;
+        seleccionados.forEach(cb => {
+            const cant = cb.parentElement.querySelector('.cantidad-input').value;
+            const sub = parseInt(cb.dataset.precio) * parseInt(cant);
+            msg += `- ${cant}x ${cb.dataset.nombre} ($${sub.toLocaleString('es-CO')})%0A`;
+            totalFinal += sub;
+        });
+        msg += "%0A*Total del pedido: $" + totalFinal.toLocaleString('es-CO') + "*";
+        window.location.href = "https://wa.me/573134004098?text=" + msg;
+    }
+</script>
+
+</body>
+</html>
